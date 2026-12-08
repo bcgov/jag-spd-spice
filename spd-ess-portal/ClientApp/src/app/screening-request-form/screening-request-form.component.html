@@ -23,7 +23,7 @@
           <option *ngFor="let ministry of ministryScreeningTypes" [value]="ministry.value">{{ministry.name}}</option>
         </select>
       </app-field>
-      
+
       <app-field class="col-lg-6 col-xs-12" label="Program Area" [required]="true" [showChevrons]="false"
         [valid]="!form.get('programArea').invalid || !form.get('programArea').touched"
         errorMessage="Please select a program area" [isFullWidth]="true">
@@ -32,7 +32,7 @@
           <option *ngFor="let program of getProgramAreas()" [value]="program.value">{{program.name}}</option>
         </select>
       </app-field>
-      
+
       <app-field class="col-lg-6 col-xs-12" label="Screening Type" [required]="true" [showChevrons]="false"
         [valid]="form.get('screeningType').valid || !form.get('screeningType').touched"
         errorMessage="Please select a screening type" [isFullWidth]="true">
@@ -41,7 +41,7 @@
           <option *ngFor="let type of getScreeningTypes()" [value]="type.value">{{type.name}}</option>
         </select>
       </app-field>
-      
+
       <app-field class="col-lg-6 col-xs-12" label="Reason for Screening" [required]="true" [showChevrons]="false"
         [valid]="form.get('reason').valid || !form.get('reason').touched"
         errorMessage="Please select a reason for the screening" [isFullWidth]="true">
@@ -70,7 +70,7 @@
         errorMessage="Please provide the candidate's first name" [isFullWidth]="true">
         <input id="candidateFirstName" class="form-control" type="text" formControlName="firstName" autocomplete="off">
       </app-field>
-      
+
       <app-field class="col-lg-4 col-md-6 col-xs-12" label="Candidate Middle Name" [required]="false" [showChevrons]="false" [isFullWidth]="true">
         <input id="candidateMiddleName" class="form-control" type="text" formControlName="middleName" autocomplete="off">
       </app-field>
@@ -93,13 +93,13 @@
           <mat-datepicker #picker startView="multi-year" [startAt]="startDate"></mat-datepicker>
         </div>
       </app-field>
-      
+
       <app-field class="col-lg-4 col-md-6 col-xs-12" label="Candidate Email Address" [required]="true" [showChevrons]="false" (change)="onCandidateEmailChange()"
         [valid]="form.get('candidate.email').valid || !form.get('candidate.email').touched"
         errorMessage="Email address must be provided in a valid format" [isFullWidth]="true">
         <input id="candidateEmail" class="form-control" type="text" formControlName="email" autocomplete="off">
       </app-field>
-      
+
       <app-field class="col-lg-4 col-md-6 col-xs-12" label="Title of Position Candidate Will Be Screened For" [required]="true" [showChevrons]="false"
         [valid]="form.get('candidate.position').valid || !form.get('candidate.position').touched"
         errorMessage="Please enter the title of the position the candidate is being screened for" [isFullWidth]="true">
@@ -141,14 +141,14 @@
     </p>
     <app-file-uploader [id]="fileUploaderId" #documentUploader></app-file-uploader>
   </section>
-  
+
   <section>
     <h2 class="blue-header">Declaration</h2>
     <div>
       <app-field [showChevrons]="false"
         [valid]="form.get('photoIdConfirmation').valid || !form.get('photoIdConfirmation').touched"
         errorMessage="Please confirm that two pieces of valid, government issued photo ID have been checked">
-        <mat-checkbox id="photoIdConfirmation" formControlName="photoIdConfirmation">By checking this box, you confirm that two pieces of valid, government-issued identification have been verified, at least one of which includes a photo (virtual verification is acceptable) <span class="error-states">*</span></mat-checkbox>
+        <mat-checkbox id="photoIdConfirmation" formControlName="photoIdConfirmation">By checking this box, you confirm that two pieces of valid identification have been verified, one of which is government issued and includes name, date of birth, signature and photograph (virtual verification is acceptable) <span class="error-states">*</span></mat-checkbox>
       </app-field>
     </div>
     <div>
@@ -159,7 +159,7 @@
       </app-field>
     </div>
   </section>
-  
+
   <div style="position: relative;">
     <span style="float: right;">
       <button (click)="gotoReview()" class="btn btn-primary mt-4">
